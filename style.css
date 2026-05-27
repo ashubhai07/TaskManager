@@ -1,0 +1,111 @@
+:root{
+    --bg:linear-gradient(135deg, rgb(176, 206, 138), rgb(239, 221, 221), rgb(176, 206, 138));
+    -color: black;
+    --shadow:0 0 5px 2px rgba(0, 0, 0, 0.7);
+    --navElBg:white;
+    --color:black;
+}
+.dark{
+    --bg:linear-gradient(to right, #232526, #414345);
+    --color: white;
+    --shadow:0 0 5px 2px rgba(191, 188, 188, 0.3);
+     --navElBg:black;
+     --color:white;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    background-repeat: no-repeat;
+    transition: background 0.4s ease;
+}
+
+.navbar {
+    padding: 0 3%;
+    height: 55px;
+    /* background-color: red; */
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    /* border-bottom: 1px solid black; */
+    box-shadow:var(--shadow);
+    color: var(--color);
+}
+
+.navRight,
+.navLeft {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.logo img {
+    height: 40px;
+    border-radius: 10px;
+    /* box-shadow: 0 0 5px 2px rgba(0,0,0,0.3); */
+}
+
+.search {
+    margin-left: 20px;
+}
+
+.search input {
+    text-decoration: none;
+    height: 37px;
+    width: 320px;
+    border-radius: 15px;
+    padding: 10px;
+    font-size: 16px;
+    border: 0px;
+    border-bottom: 4px solid grey;
+    box-shadow: var(--shadow);
+    background-color:var(--navElBg);
+    color: var(--color);
+}
+
+
+.filter select {
+    background-color:var(--navElBg);
+    color: var(--color);
+    text-decoration: none;
+    height: 37px;
+    width: 150px;
+    border-radius: 15px;
+    padding: 5px;
+    font-size: 16px;
+    box-shadow: var(--shadow)
+}
+
+.mode {
+    height: 25px;
+    width: 25px;
+    /* background-color:transparent; */
+}
+
+.mode button {
+    /* display: flex;
+    justify-content: center;
+    align-items: center; */
+    border: 0px;
+    height: 25px;
+    width: 25px;
+    border-radius: 50%;
+    background-image: url("./assets/night-mode.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    cursor: pointer;
+    background-color: transparent;
+}
+
+.darkMode button {
+    background-image: url("./assets/light.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+}
