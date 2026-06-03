@@ -1,16 +1,19 @@
-:root{
-    --bg:linear-gradient(135deg, rgb(176, 206, 138), rgb(239, 221, 221), rgb(176, 206, 138));
+:root {
+    --bg: linear-gradient(135deg, rgb(176, 206, 138), rgb(239, 221, 221), rgb(176, 206, 138));
     -color: black;
-    --shadow:0 0 5px 2px rgba(0, 0, 0, 0.7);
-    --navElBg:white;
-    --color:black;
+    --shadow: 0 0 5px 2px rgba(0, 0, 0, 0.7);
+    --navElBg: white;
+    --color: black;
+    --taskBg: linear-gradient(45deg,rgba(163, 220, 244, 0.4),rgba(96, 244, 165, 0.4));
 }
-.dark{
-    --bg:linear-gradient(to right, #232526, #414345);
+
+.dark {
+    --bg: linear-gradient(to right, #232526, #414345);
     --color: white;
-    --shadow:0 0 5px 2px rgba(191, 188, 188, 0.3);
-     --navElBg:black;
-     --color:white;
+    --shadow: 0 0 5px 2px rgba(191, 188, 188, 0.3);
+    --navElBg: black;
+    --color: white;
+    --taskBg: linear-gradient(45deg,rgba(125, 205, 245, 0.4),rgba(125, 104, 104, 0.4));
 }
 
 * {
@@ -19,6 +22,7 @@
 }
 
 body {
+    position: relative;
     min-height: 100vh;
     background: var(--bg);
     background-repeat: no-repeat;
@@ -26,15 +30,13 @@ body {
 }
 
 .navbar {
-    padding: 0 3%;
-    height: 55px;
-    /* background-color: red; */
+    padding: 5px 3%;
+    min-height: 55px;
     display: flex;
     gap: 10px;
     align-items: center;
     justify-content: space-between;
-    /* border-bottom: 1px solid black; */
-    box-shadow:var(--shadow);
+    box-shadow: var(--shadow);
     color: var(--color);
 }
 
@@ -49,7 +51,6 @@ body {
 .logo img {
     height: 40px;
     border-radius: 10px;
-    /* box-shadow: 0 0 5px 2px rgba(0,0,0,0.3); */
 }
 
 .search {
@@ -66,13 +67,13 @@ body {
     border: 0px;
     border-bottom: 4px solid grey;
     box-shadow: var(--shadow);
-    background-color:var(--navElBg);
+    background-color: var(--navElBg);
     color: var(--color);
 }
 
 
 .filter select {
-    background-color:var(--navElBg);
+    background-color: var(--navElBg);
     color: var(--color);
     text-decoration: none;
     height: 37px;
@@ -86,13 +87,9 @@ body {
 .mode {
     height: 25px;
     width: 25px;
-    /* background-color:transparent; */
 }
 
 .mode button {
-    /* display: flex;
-    justify-content: center;
-    align-items: center; */
     border: 0px;
     height: 25px;
     width: 25px;
@@ -108,4 +105,196 @@ body {
     background-image: url("./assets/light.png");
     background-size: contain;
     background-repeat: no-repeat;
+}
+
+@media (max-width:600px) {
+    .navbar {
+        flex-direction: column;
+    }
+
+    .filter select {
+        font-size: 16px;
+    }
+}
+
+.newTask {
+    width: 100%;
+    height: 50px;
+    background-color: bisque;
+    position: fixed;
+    bottom: 0px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0px 30px;
+}
+
+#taskPara {
+    font-size: 1.2rem;
+    width: 500px;
+    background-color: transparent;
+    border: 0px;
+    outline: none;
+}
+
+.addTask {
+    height: 20px;
+    width: 30px;
+    background-image: url("./assets/plus_icon.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.priority {
+    min-width: 120px;
+    margin-right: 10px;
+}
+
+.priority select {
+    font-size: 18px;
+    font-weight: bold;
+    height: 30px;
+    border: 0px;
+    background-color: transparent;
+}
+
+.inputBg {
+    border: 0px;
+    width: 34px;
+    height: 34px;
+    background-image: url("./assets/due_date.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.dueDate {
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+}
+
+.rightAddTask,
+.leftAddTask {
+    display: flex;
+}
+
+.rightAddTask {
+    margin-right: 23px;
+    gap: 20px;
+}
+
+.leftAddTask {
+    width: 60%;
+}
+
+.tasks {
+    display: flex;
+    flex-direction: column;
+    min-height: 40vh;
+    width: 100%;
+    gap: 5px;
+    margin: 20px 0;
+}
+
+.task {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 80px;
+    background: var(--taskBg);
+    border-bottom: 2px solid silver;
+    border-left: 8px solid purple;
+    border-top-left-radius: 15px;
+    border-bottom-left-radius: 15px;
+    padding-right: 30px;
+    padding-left: 10px;
+
+}
+.editing{
+    box-shadow: 0 0 3px 5px rgba(251, 152, 152,0.6);
+}
+
+.task .leftView {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 500px;
+}
+.leftView .status{
+    appearance: none;
+    height: 20px;
+    width: 20px;
+    border:1px solid var(--color);
+    border-radius: 50%;
+    cursor: pointer;
+}
+.task h4 {
+    color: rgb(21, 20, 20);
+    max-width: 70%;
+    font-size: 20px;
+
+}
+.completed h4,p{
+color: rgb(96, 89, 89);
+background-color: rgba(209, 206, 206,0.3); 
+}
+.completed .status{
+    background-image: url(./assets/check.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    box-shadow: 0 0 1px 2px rgb(120, 242, 185);
+}
+.task p{
+    font-size: 16px;
+}
+
+.dateTime{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 10px;
+    min-width: 120px;
+}
+.edit,.del{
+   height: 20px;
+   width: 20px;
+   border: 0px;
+   background-color: transparent;
+}
+
+.editDel{
+    display: flex;
+    gap: 15px;
+}
+
+.completedTask{
+    padding: 10px 0;
+    width: 100%;
+     display: flex;
+    flex-direction: column;
+    min-height: 30vh;
+    width: 100%;
+    gap: 5px;
+    margin-top: 20px;
+}
+
+.lineText{
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    font-size:20px;
+}
+.lineText p{
+    background-color: transparent;
+    color:var(--color);
+}
+.line{
+    flex: 1;
+    height: 2px;
+    background-color: grey;
 }

@@ -14,7 +14,7 @@
         <div class="navLeft">
             <div class="logo"><img src="./assets/logo.png" alt="logo"></div>
             <div class="search">
-                <input type="search" placeholder="Search your tasks...">
+                <input type="search" placeholder="Search your tasks..." id="searchInput">
             </div>
         </div>
 
@@ -34,7 +34,38 @@
             </div>
         </div>
     </div>
-    <script src="script.js"></script>
+    <div class="tasks"></div>
+    <div class="completedSection">
+        <div class="lineText">
+            <div class="line"></div>
+            <p>Completed Tasks</p>
+            <div class="line"></div>
+        </div>
+        <div class="completedTask">
+        </div>
+    </div>
+    <div class="newTask">
+        <div class="leftAddTask">
+            <div class="addTask"> </div>
+            <input type="text" id="taskPara" placeholder="Enter you task">
+        </div>
+        <div class="rightAddTask">
+            <input type="datetime-local" class="dueDate"></input>
+            <div class="inputBg"></div>
+            <div class="priority">
+                <select name="priority" id="priority">
+                    <option value="0">Priority</option>
+                    <option value="1">Most Important</option>
+                    <option value="2"> Important</option>
+                    <option value="3">Less Important</option>
+                    <option value="4">Not Important</option>
+                    <option value="5">Just for Fun</option>
+                </select>
+            </div>
+
+        </div>
+
+        <script src="script.js"></script>
 </body>
 
 </html>
