@@ -30,9 +30,9 @@ toggleBtn.addEventListener("click", (e) => {
 
 })
 
-function renderMode(){
-    if(localStorage.getItem("modeInfo")==null){
-         localStorage.setItem("modeInfo", JSON.stringify({ mValue: false }));
+function renderMode() {
+    if (localStorage.getItem("modeInfo") == null) {
+        localStorage.setItem("modeInfo", JSON.stringify({ mValue: false }));
     }
 
     if (JSON.parse(localStorage.getItem("modeInfo")).mValue) {
@@ -45,16 +45,6 @@ function renderMode(){
     }
 
 }
-
-/* console.log(JSON.parse(localStorage.getItem("modeInfo")).mValue);
- if(JSON.parse(localStorage.getItem("modeInfo")).mValue){
-mode.classList.add("darkMode");
-     body.classList.add("dark");
- }
- else{
-   mode.classList.remove("darkMode");
-     body.classList.remove("dark"); 
- } */
 
 let taskList = JSON.parse(localStorage.getItem("taskIds")) || [];
 let editingId;
@@ -142,10 +132,10 @@ function showTasks() {
 
             if (obj.completed) {
                 div.classList.add("completed");
-                document.querySelector(".completedTask").prepend(div);
+                document.querySelector(".completedTask").append(div);
             }
             else {
-                tasks.prepend(div);
+                tasks.append(div);
             }
 
             const del = div.querySelector(".del");
@@ -184,25 +174,45 @@ tasks.addEventListener("click", (e) => {
     }
 })
 
+let allStatus = document.querySelectorAll(".status");
+allStatus.forEach(x => {
+    renderTaskStatus(x);
+});
+
 body.addEventListener("click", (e) => {
     let status = e.target;
     let task = e.target.closest(".task");
     if (e.target.classList.contains("status")) {
-        task.classList.toggle("completed");
         let taskId = task.querySelector(".edit").id;
         let data = JSON.parse(localStorage.getItem(taskId));
         data.completed = status.checked;
         localStorage.setItem(taskId, JSON.stringify(data));
-        if (status.checked) {
-            let completedTask = document.body.querySelector(".completedTask");
-            console.log(completedTask);
-            completedTask.append(task);
-            let tickSound = new Audio("./assets/tick_sound.mp3")
-            tickSound.play();
-        }
-        else {
-            tasks.append(task);
-        }
+        renderTaskStatus(status);
     }
     return;
 })
+
+function renderTaskStatus(status) {
+    console.log(status);
+    let task = status.closest(".task");
+    let taskId = task.querySelector(".edit").id;
+    console.log(taskId);
+    let data = JSON.parse(localStorage.getItem(taskId));
+    let completedQ = data.completed;
+
+    console.log(task);
+    if (completedQ) {
+        status.checked = true;
+        let completedTask = document.body.querySelector(".completedTask");
+        task.classList.add("completed");
+        console.log(completedTask);
+        completedTask.append(task);
+        let tickSound = new Audio("./assets/tick_sound.mp3")
+        tickSound.play();
+    }
+    else {
+        status.checked = false;
+        task.classList.remove("completed");
+        tasks.append(task);
+    }
+}

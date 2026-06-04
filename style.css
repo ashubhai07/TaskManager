@@ -196,7 +196,7 @@ body {
 .tasks {
     display: flex;
     flex-direction: column;
-    min-height: 40vh;
+    min-height: 0px;
     width: 100%;
     gap: 5px;
     margin: 20px 0;
