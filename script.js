@@ -183,6 +183,11 @@ body.addEventListener("click", (e) => {
     let status = e.target;
     let task = e.target.closest(".task");
     if (e.target.classList.contains("status")) {
+        if (status.checked) {
+            let tickSound = new Audio("./assets/tick_sound.mp3")
+            tickSound.play();
+        }
+
         let taskId = task.querySelector(".edit").id;
         let data = JSON.parse(localStorage.getItem(taskId));
         data.completed = status.checked;
@@ -207,8 +212,6 @@ function renderTaskStatus(status) {
         task.classList.add("completed");
         console.log(completedTask);
         completedTask.append(task);
-        let tickSound = new Audio("./assets/tick_sound.mp3")
-        tickSound.play();
     }
     else {
         status.checked = false;
