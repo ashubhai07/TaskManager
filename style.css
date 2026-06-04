@@ -5,6 +5,7 @@
     --navElBg: white;
     --color: black;
     --taskBg: linear-gradient(45deg,rgba(163, 220, 244, 0.4),rgba(96, 244, 165, 0.4));
+    --textCol:black;
 }
 
 .dark {
@@ -13,7 +14,9 @@
     --shadow: 0 0 5px 2px rgba(191, 188, 188, 0.3);
     --navElBg: black;
     --color: white;
-    --taskBg: linear-gradient(45deg,rgba(125, 205, 245, 0.4),rgba(125, 104, 104, 0.4));
+    /* --taskBg: linear-gradient(45deg,rgba(125, 205, 245, 0.4),rgba(125, 104, 104, 0.4)); */
+    --taskBg: transparent;
+    --textCol:silver;
 }
 
 * {
@@ -205,16 +208,20 @@ body {
     justify-content: space-between;
     min-height: 80px;
     background: var(--taskBg);
-    border-bottom: 2px solid silver;
+    /* border-bottom: 2px solid silver; */
+    border:1px solid purple;
     border-left: 8px solid purple;
     border-top-left-radius: 15px;
     border-bottom-left-radius: 15px;
     padding-right: 30px;
     padding-left: 10px;
+    /* box-shadow: var(--shadow); */
 
 }
 .editing{
-    box-shadow: 0 0 3px 5px rgba(251, 152, 152,0.6);
+    /* padding: 5px auto; */
+    margin: 8px 0;
+    box-shadow: 0 0 3px 5px rgba(234, 125, 181, 0.703);
 }
 
 .task .leftView {
@@ -232,14 +239,18 @@ body {
     cursor: pointer;
 }
 .task h4 {
-    color: rgb(21, 20, 20);
+    color:var(--textCol);
     max-width: 70%;
     font-size: 20px;
 
 }
-.completed h4,p{
-color: rgb(96, 89, 89);
-background-color: rgba(209, 206, 206,0.3); 
+
+.completed h4{
+color: rgb(24, 156, 24);
+}
+.completed .dateTime p{
+color: rgb(163, 157, 157);
+
 }
 .completed .status{
     background-image: url(./assets/check.png);
@@ -249,6 +260,7 @@ background-color: rgba(209, 206, 206,0.3);
 }
 .task p{
     font-size: 16px;
+     color: var(--textCol);
 }
 
 .dateTime{
