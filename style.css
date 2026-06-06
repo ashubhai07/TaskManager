@@ -14,8 +14,8 @@
     --shadow: 0 0 5px 2px rgba(191, 188, 188, 0.3);
     --navElBg: black;
     --color: white;
-    /* --taskBg: linear-gradient(45deg,rgba(125, 205, 245, 0.4),rgba(125, 104, 104, 0.4)); */
-    --taskBg: transparent;
+    --taskBg: linear-gradient(45deg,rgba(125, 205, 245, 0.4),rgba(125, 104, 104, 0.4));
+    /* --taskBg: transparent; */
     --textCol:silver;
 }
 
@@ -120,6 +120,34 @@ body {
     }
 }
 
+.progress{
+     margin-top: 5px;
+     margin-bottom: 5px;
+    box-sizing: border-box;
+    position: relative;
+    display: flex;
+    height: 3vh;
+    width: 100%;
+    border: 1px solid var(--color);
+    align-items: center;
+    justify-content:left;
+}
+.progressBar{
+    box-sizing: border-box;
+    height: 3vh;
+    border:1px solid var(--color);
+    background-color: blue;
+    color: var(--color);
+    border-right: 2px rgba(148, 148, 248, 0.313);
+}
+.percentage{
+    font-size:12px;
+    right: 50%;
+    position: absolute;
+    color: var(--color);
+
+}
+
 .newTask {
     width: 100%;
     height: 50px;
@@ -208,18 +236,15 @@ body {
     justify-content: space-between;
     min-height: 80px;
     background: var(--taskBg);
-    /* border-bottom: 2px solid silver; */
     border:1px solid purple;
     border-left: 8px solid purple;
     border-top-left-radius: 15px;
     border-bottom-left-radius: 15px;
     padding-right: 30px;
     padding-left: 10px;
-    /* box-shadow: var(--shadow); */
 
 }
 .editing{
-    /* padding: 5px auto; */
     margin: 8px 0;
     box-shadow: 0 0 3px 5px rgba(234, 125, 181, 0.703);
 }
@@ -310,4 +335,13 @@ color: rgb(163, 157, 157);
     flex: 1;
     height: 2px;
     background-color: grey;
+}
+
+.missed{
+    border-left-color: red;
+}
+
+.missed .dateTime p{
+    color: red;
+    text-decoration: line-through rgba(85, 85, 82, 0.498) ;
 }

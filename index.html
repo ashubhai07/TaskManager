@@ -10,7 +10,6 @@
 
 <body>
     <div class="navbar">
-
         <div class="navLeft">
             <div class="logo"><img src="./assets/logo.png" alt="logo"></div>
             <div class="search">
@@ -21,7 +20,7 @@
         <div class="navRight">
             <div class="filter">
                 <select name="filter" id="filter">
-                    <option value="AllTasks">All Tasks</option>
+                    <option value="filter">Filter</option>
                     <option value="pending">Pending</option>
                     <option value="completed">Completed</option>
                     <option value="missed">Missed</option>
@@ -34,6 +33,11 @@
             </div>
         </div>
     </div>
+    <div class="progress">
+        <div class="progressBar"></div>
+        <div class="percentage"></div>
+    </div>
+
     <div class="tasks"></div>
     <div class="completedSection">
         <div class="lineText">

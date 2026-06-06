@@ -8,12 +8,9 @@ const inputBg = document.querySelector(".inputBg")
 const dueDate = document.querySelector(".dueDate");
 const priority = document.querySelector("#priority");
 const searchInput = document.querySelector("#searchInput");
-
+const percent = document.querySelector(".percentage");
 renderMode();
 toggleBtn.addEventListener("click", (e) => {
-    console.log("button clicked \n");
-    console.log(e.target);
-    console.log(mode);
     modeValue = JSON.parse(localStorage.getItem("modeInfo")).mValue;
 
     if (modeValue == false) {
@@ -46,9 +43,49 @@ function renderMode() {
 
 }
 
-let taskList = JSON.parse(localStorage.getItem("taskIds")) || [];
+let mainTaskList = JSON.parse(localStorage.getItem("taskIds")) || [];
+
+/* let completedTaskList=mainTaskList.filter((id)=>{
+    let data=localStorage.getItem(id);
+    if(data.completed){
+        return id;
+    }
+});
+
+let pendingTaskList=mainTaskList.filter((id)=>{
+    let data=localStorage.getItem(id);
+    if(!data.completed){
+        return id;
+    }
+});
+ */
+
+function setProgressBar() {
+    let completedNo = 0;
+    let totalNo = 0;
+    mainTaskList.forEach(taskId => {
+        totalNo += 1;
+        let isCompleted = (JSON.parse(localStorage.getItem(taskId))).completed;
+        if (isCompleted) {
+            completedNo += 1;
+        }
+    });
+    let progressBarWidth;
+    if (totalNo == 0) {
+        progressBarWidth = 0;
+    }
+    else {
+        progressBarWidth = Number(((completedNo * 100) / totalNo).toFixed(2));
+    }
+    const progressBar = document.querySelector(".progressBar");
+    progressBar.style.width = `${progressBarWidth}%`
+    percent.innerHTML = `<span>${progressBarWidth}%</span>`;
+    // progress.style.width=`${progressBarWidth}+"%"`;
+}
+setProgressBar();
 let editingId;
-showTasks();
+showTasks(mainTaskList);
+
 inputBg.addEventListener("click", () => {
     dueDate.showPicker();
 })
@@ -63,11 +100,9 @@ taskPara.addEventListener("keydown", (key) => {
         let data = getData(taskPara.value, dueDate.value, priority.value);
 
         if (editingId) {
-            console.log("editing is enabled for id" + editingId);
             let oldData = JSON.parse(localStorage.getItem(editingId));
             data.id = editingId;
             data.completed = oldData.completed;
-            console.log(data);
             localStorage.setItem(editingId, JSON.stringify(data));
             editingId = null;
         }
@@ -76,7 +111,7 @@ taskPara.addEventListener("keydown", (key) => {
             saveTask(data);
         }
 
-        showTasks();
+        showTasks(mainTaskList);
         taskPara.value = "";
         dueDate.value = "";
         priority.value = "0";
@@ -100,19 +135,26 @@ function getData(taskPara, dueDate, priority) {
 
 function saveTask(data) {
     localStorage.setItem(data.id, JSON.stringify(data));
-    taskList.push(parseInt(data.id));
-    localStorage.setItem("taskIds", JSON.stringify(taskList));
-    showTasks();
+    mainTaskList.push(parseInt(data.id));
+    localStorage.setItem("taskIds", JSON.stringify(mainTaskList));
+    showTasks(mainTaskList);
 }
 
 
-function showTasks() {
-    if (taskList != null) {
+function showTasks(taskList) {
+    let completedTask = document.querySelector(".completedTask")
+    if (mainTaskList != null) {
         tasks.innerHTML = "";
+        completedTask.innerHTML = "";
+        completedTask.innerHTML = "";
         taskList.forEach((taskId) => {
             let obj = JSON.parse(localStorage.getItem(taskId));
             let div = document.createElement("div");
             div.classList.add("task");
+            if (checkMissed(obj)) {
+                div.classList.add("missed");
+            }
+            div.dataset.id = taskId;
             div.innerHTML = `
             <div class="leftView">
             <input type="checkbox" class="status" ${obj.completed ? "checked" : ""}</div>
@@ -145,19 +187,20 @@ function showTasks() {
                     div.remove();
                     localStorage.removeItem(taskId);
 
-                    taskList = taskList.filter((idss) => {
+                    mainTaskList = mainTaskList.filter((idss) => {
                         return idss != taskId;
                     })
 
                     localStorage.setItem("taskIds", JSON.stringify(taskList));
                 }
-
+                setProgressBar();
             })
         });
     }
+    setProgressBar();
 }
 
-tasks.addEventListener("click", (e) => {
+body.addEventListener("click", (e) => {
     let edit = e.target.closest(".edit");
     let task = e.target.closest(".task");
     if (edit) {
@@ -198,19 +241,14 @@ body.addEventListener("click", (e) => {
 })
 
 function renderTaskStatus(status) {
-    console.log(status);
     let task = status.closest(".task");
     let taskId = task.querySelector(".edit").id;
-    console.log(taskId);
     let data = JSON.parse(localStorage.getItem(taskId));
     let completedQ = data.completed;
-
-    console.log(task);
     if (completedQ) {
         status.checked = true;
         let completedTask = document.body.querySelector(".completedTask");
         task.classList.add("completed");
-        console.log(completedTask);
         completedTask.append(task);
     }
     else {
@@ -218,4 +256,79 @@ function renderTaskStatus(status) {
         task.classList.remove("completed");
         tasks.append(task);
     }
+    setProgressBar();
+
+}
+
+let searchList;
+searchInput.addEventListener("input", () => {
+    handleSearch();
+    printSearchList();
+})
+
+
+async function handleSearch() {
+    let textToSearch = searchInput.value;
+    if (textToSearch.trim() == "") {
+        showTasks(mainTaskList);
+    }
+    searchList = mainTaskList.filter((taskId) => {
+        let data = JSON.parse(localStorage.getItem(taskId));
+        if (((data.name.trim()).toUpperCase()).includes(textToSearch.toUpperCase())) {
+            return taskId;
+        }
+    })
+    return searchList;
+}
+printSearchList();
+async function printSearchList() {
+    searchList = await handleSearch();
+    showTasks(searchList);
+}
+
+
+
+let completedTaskList = mainTaskList.filter((id) => {
+    let data = JSON.parse(localStorage.getItem(id));
+    if (data.completed) {
+        return id;
+    }
+});
+
+let pendingTaskList = mainTaskList.filter((id) => {
+    let data = JSON.parse(localStorage.getItem(id));
+    if (!data.completed) {
+        return id;
+    }
+});
+let missedTaskList = mainTaskList.filter((id) => {
+    let data = JSON.parse(localStorage.getItem(id));
+    if (checkMissed(data)) {
+        return id;
+    }
+})
+
+const filter = document.querySelector("#filter");
+filter.addEventListener("change", () => {
+    if (filter.value == "missed") {
+        showTasks(missedTaskList);
+    }
+    else if (filter.value == "pending") {
+        showTasks(pendingTaskList);
+    }
+    else if (filter.value == "completed") {
+        showTasks(completedTaskList);
+    }
+    else {
+        showTasks(mainTaskList);
+    }
+})
+
+function checkMissed(data) {
+    let currTime = new Date;
+    let taskTime = new Date(`${data.date}T${data.time}`);
+    if (taskTime == "T") {
+        return false;
+    }
+    return taskTime < currTime;
 }
