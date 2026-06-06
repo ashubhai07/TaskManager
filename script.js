@@ -2,6 +2,7 @@ const mode = document.querySelector(".mode")
 const toggleBtn = mode.querySelector("button")
 const body = document.querySelector("body")
 const tasks = document.querySelector(".tasks");
+const newTask=document.querySelector(".newTask");
 const addTask = document.querySelector(".addTask");
 const taskPara = document.querySelector("#taskPara");
 const inputBg = document.querySelector(".inputBg")
@@ -266,7 +267,6 @@ searchInput.addEventListener("input", () => {
     printSearchList();
 })
 
-
 async function handleSearch() {
     let textToSearch = searchInput.value;
     if (textToSearch.trim() == "") {
@@ -332,3 +332,8 @@ function checkMissed(data) {
     }
     return taskTime < currTime;
 }
+const plusBtn=document.querySelector(".plusBtn");
+console.log(plusBtn);
+plusBtn.addEventListener("click",()=>{
+ newTask.style.display="flex";
+})

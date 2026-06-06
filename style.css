@@ -148,13 +148,13 @@ body {
 
 }
 
-.newTask {
+.newTask {  
+     display: none;
     width: 100%;
     height: 50px;
     background-color: bisque;
     position: fixed;
     bottom: 0px;
-    display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 0px 30px;
@@ -344,4 +344,19 @@ color: rgb(163, 157, 157);
 .missed .dateTime p{
     color: red;
     text-decoration: line-through rgba(85, 85, 82, 0.498) ;
+}
+
+
+.plusBtn{
+    height: 30px;
+    width: 30px;
+    background-image: url("./assets/plus_icon.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    position: fixed;
+    bottom: 5px;
+    right: 25px;
+    background-color: rgba(229, 77, 161, 0.84);
+    border-radius: 50%;
+    padding: 5px;
 }
