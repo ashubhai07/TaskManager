@@ -46,21 +46,6 @@ function renderMode() {
 
 let mainTaskList = JSON.parse(localStorage.getItem("taskIds")) || [];
 
-/* let completedTaskList=mainTaskList.filter((id)=>{
-    let data=localStorage.getItem(id);
-    if(data.completed){
-        return id;
-    }
-});
-
-let pendingTaskList=mainTaskList.filter((id)=>{
-    let data=localStorage.getItem(id);
-    if(!data.completed){
-        return id;
-    }
-});
- */
-
 function setProgressBar() {
     let completedNo = 0;
     let totalNo = 0;
