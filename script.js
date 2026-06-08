@@ -76,34 +76,37 @@ inputBg.addEventListener("click", () => {
     dueDate.showPicker();
 })
 
-taskPara.addEventListener("keydown", (key) => {
-    if (key.key == "Enter") {
-        if (taskPara.value.trim() == "") {
-            alert("Enter task first");
-            return;
-        }
-
-        let data = getData(taskPara.value, dueDate.value, priority.value);
-
-        if (editingId) {
-            let oldData = JSON.parse(localStorage.getItem(editingId));
-            data.id = editingId;
-            data.completed = oldData.completed;
-            localStorage.setItem(editingId, JSON.stringify(data));
-            editingId = null;
-        }
-
-        else {
-            saveTask(data);
-        }
-
-        showTasks(mainTaskList);
-        taskPara.value = "";
-        dueDate.value = "";
-        priority.value = "0";
+function handleTaskSubmit() {
+    if (taskPara.value.trim() == "") {
+        alert("Enter task first");
+        return;
     }
 
-})
+    let data = getData(taskPara.value, dueDate.value, priority.value);
+
+    if (editingId) {
+        let oldData = JSON.parse(localStorage.getItem(editingId));
+        data.id = editingId;
+        data.completed = oldData.completed;
+        localStorage.setItem(editingId, JSON.stringify(data));
+        editingId = null;
+    } else {
+        saveTask(data);
+    }
+
+    showTasks(mainTaskList);
+    taskPara.value = "";
+    dueDate.value = "";
+    priority.value = "0";
+}
+taskPara.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+        handleTaskSubmit();
+    }
+});
+addTask.addEventListener("click", () => {
+    handleTaskSubmit();
+});
 
 
 function getData(taskPara, dueDate, priority) {
@@ -317,8 +320,3 @@ function checkMissed(data) {
     }
     return taskTime < currTime;
 }
-const plusBtn=document.querySelector(".plusBtn");
-console.log(plusBtn);
-plusBtn.addEventListener("click",()=>{
- newTask.style.display="flex";
-})
