@@ -274,30 +274,35 @@ async function printSearchList() {
     showTasks(searchList);
 }
 
-
-
-let completedTaskList = mainTaskList.filter((id) => {
+let completedTaskList;
+let pendingTaskList;
+let missedTaskList;
+function renderFilterList(){
+ completedTaskList = mainTaskList.filter((id) => {
     let data = JSON.parse(localStorage.getItem(id));
     if (data.completed) {
         return id;
     }
 });
 
-let pendingTaskList = mainTaskList.filter((id) => {
+ pendingTaskList = mainTaskList.filter((id) => {
     let data = JSON.parse(localStorage.getItem(id));
     if (!data.completed) {
         return id;
     }
 });
-let missedTaskList = mainTaskList.filter((id) => {
+ missedTaskList = mainTaskList.filter((id) => {
     let data = JSON.parse(localStorage.getItem(id));
     if (checkMissed(data)) {
         return id;
     }
 })
+}
+
 
 const filter = document.querySelector("#filter");
 filter.addEventListener("change", () => {
+     renderFilterList();
     if (filter.value == "missed") {
         showTasks(missedTaskList);
     }
